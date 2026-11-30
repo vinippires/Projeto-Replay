@@ -19,9 +19,15 @@ jobs:
 
       - name: Configurar o Mise
         uses: jdx/mise-action@v2
-        
+
       - name: Dar permissão de execução ao Gradle
         run: chmod +x api-ktor/gradlew
 
+      - name: Lint dos contratos Protobuf (buf lint)
+        run: mise run lint
+
       - name: Compilar os projetos (Build)
         run: mise run build
+
+      - name: Rodar os testes
+        run: mise run test

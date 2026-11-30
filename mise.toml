@@ -1,28 +1,45 @@
+[tools]
+java = "temurin-21"
+go = "1.24"
+buf = "latest"
+
 [env]
-# Aqui você pode definir variáveis de ambiente, se precisar depois
+# variáveis de ambiente de desenvolvimento, se precisar depois
+
+[tasks.lint]
+description = "Valida os contratos Protobuf com buf lint"
+run = "cd protos && buf lint"
+
+[tasks.proto]
+description = "Gera os stubs Go a partir dos .proto"
+run = "cd services/notificacoes && buf generate && go mod tidy"
 
 [tasks.build]
-description = "Compila o serviço principal (Kotlin) e o microsserviço (Go)"
+description = "Compila a API (Kotlin) e o serviço de notificações (Go)"
+depends = ["proto"]
 run = """
 #!/bin/bash
+set -e
 echo "Compilando o Kotlin/Ktor..."
-cd api-ktor && ./gradlew build -x test
-
+(cd api-ktor && ./gradlew build -x test)
 echo "Compilando o Go..."
-# Descomente e ajuste a linha abaixo quando criar a pasta do Go
-# cd api && go build -o bin/app
+(cd services/notificacoes && go build ./...)
 echo "Build concluído!"
 """
 
 [tasks.test]
-description = "Roda a suíte de testes de todos os projetos"
+description = "Roda os testes de todos os projetos"
+depends = ["proto"]
 run = """
 #!/bin/bash
-echo "Rodando testes do Kotlin/Ktor..."
-cd api-ktor && ./gradlew test
-
-echo "Rodando testes do Go..."
-# Descomente e ajuste a linha abaixo quando criar a pasta do Go
-# cd api && go test ./...
+set -e
+echo "Testes do Go..."
+(cd services/notificacoes && go test ./...)
+echo "Testes do Kotlin/Ktor..."
+(cd api-ktor && ./gradlew test)
 echo "Testes concluídos!"
 """
+
+[tasks.up]
+description = "Sobe banco, serviço Go e API com Docker Compose"
+run = "docker compose up --build"

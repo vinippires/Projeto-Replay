@@ -15,6 +15,21 @@ services:
       timeout: 3s
       retries: 10
 
+  notificacoes:
+    build:
+      context: .
+      dockerfile: services/notificacoes/Dockerfile
+    environment:
+      PORT: "50051"
+      LATENCIA_ENVIO_MS: "200"
+    ports:
+      - "50051:50051"
+    healthcheck:
+      test: ["CMD", "/app/notificacoes", "-healthcheck"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   api:
     build: ./api-ktor
     environment:

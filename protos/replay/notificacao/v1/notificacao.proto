@@ -1,0 +1,34 @@
+syntax = "proto3";
+
+package replay.notificacao.v1;
+
+option java_multiple_files = true;
+
+// NotificacaoService avisa usuários do Replay sobre novos anúncios.
+// O envio é trabalho de E/S que espera por terceiros e roda em processo
+// separado da API, que o chama sempre com prazo.
+service NotificacaoService {
+  // EnviarNotificacao envia a mesma mensagem a vários destinatários, de forma
+  // concorrente. Falhas individuais não derrubam a chamada e voltam na resposta.
+  // Retorna INVALID_ARGUMENT se a entrada for inválida e DEADLINE_EXCEEDED
+  // se o prazo do cliente acabar antes do fim dos envios.
+  rpc EnviarNotificacao(EnviarNotificacaoRequest) returns (EnviarNotificacaoResponse);
+}
+
+// EnviarNotificacaoRequest descreve uma notificação a ser enviada.
+message EnviarNotificacaoRequest {
+  // destinatarios são os e-mails que vão receber a mensagem. Pelo menos um.
+  repeated string destinatarios = 1;
+  // assunto é o título da notificação.
+  string assunto = 2;
+  // mensagem é o corpo da notificação. Não pode ser vazio.
+  string mensagem = 3;
+}
+
+// EnviarNotificacaoResponse resume o resultado dos envios.
+message EnviarNotificacaoResponse {
+  // enviados é a quantidade de destinatários que receberam a mensagem.
+  int32 enviados = 1;
+  // falhas são os destinatários para os quais o envio falhou.
+  repeated string falhas = 2;
+}
