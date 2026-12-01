@@ -15,7 +15,7 @@ Quem anuncia um disco cadastra título, artista, formato, estado de conservaçã
 
 - **Sprint 0** — Vídeo: https://drive.google.com/file/d/11irgwcPDJ9cGOTLo1x2IQ1zPy8-ml4Hu/view?usp=sharing · Proposta: [docs/proposta.md](docs/proposta.md)
 - **Sprint 1** — Vídeo: https://drive.google.com/file/d/1jHXerhGFnBM0f9DEbFxq6AOeTjAmySKe/view
-- **Sprint 2** — Vídeo: LINK_VIDEO_SPRINT_2
+- **Sprint 2** — Vídeo: https://drive.google.com/file/d/1-xeGvKEzH6CQs6am7cW-EUZaQeOa9p3T/view?usp=sharing
 - **Backlog:** https://github.com/users/vinippires/projects/1/views/1
 
 ## Arquitetura
