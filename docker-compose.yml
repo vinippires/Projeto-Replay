@@ -15,17 +15,38 @@ services:
       timeout: 3s
       retries: 10
 
+  notificacoes:
+    build:
+      context: .
+      dockerfile: services/notificacoes/Dockerfile
+    environment:
+      PORT: "50051"
+      LATENCIA_ENVIO_MS: "200"
+    ports:
+      - "50051:50051"
+    healthcheck:
+      test: ["CMD", "/app/notificacoes", "-healthcheck"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
   api:
-    build: ./api-ktor
+    build:
+      context: .
+      dockerfile: api-ktor/Dockerfile
     environment:
       DB_URL: jdbc:postgresql://db:5432/${DB_NAME:-replay}
       DB_USER: ${DB_USER:-replay}
       DB_PASSWORD: ${DB_PASSWORD:-replay}
+      NOTIFICACOES_ADDR: notificacoes:50051
     ports:
       - "8080:8080"
     depends_on:
       db:
         condition: service_healthy
+      notificacoes:
+        condition: service_healthy
+        required: false
 
 volumes:
   replay_pgdata:
